@@ -314,14 +314,14 @@
             padding: 15px;
             border-radius: 8px;
             border: 2px solid #ced4da;
-            min-height: 100px; /* تثبيت أدنى مساحة لمنع التذبذب والقفز */
+            min-height: 100px;
             box-sizing: border-box;
         }
         .options-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 15px;
-            min-height: 130px; /* تثبيت مساحة ثابتة للأزرار تمنع الانهيار التكتوني للواجهة */
+            min-height: 130px; 
         }
         @media(max-width: 600px) {
             .options-container { grid-template-columns: 1fr; min-height: 260px; }
@@ -354,7 +354,7 @@
             margin-top: 15px;
             font-size: 18px;
             text-align: center;
-            min-height: 30px; /* منع التذبذب عند ظهور جملة برافو */
+            min-height: 30px;
         }
         .btn-next-quiz {
             background-color: #004085;
@@ -458,12 +458,10 @@
         </div>
     </div>
 
-    <!-- قسم التحدي الفاخر المستقر تماماً بدون أي تذبذبات صفيّة -->
     <div class="quiz-section">
         <div class="quiz-title">🎯 قسم التحدي والتقييم الصفي الفوري</div>
         <div class="quiz-question" id="quizQuestion">جاري تهيئة السؤال التدريبي الأول...</div>
         <div class="options-container" id="optionsContainer">
-            <!-- تم إنشاء أزرار الخيارات الـ 4 بشكل ثابت مسبقاً لتفادي انهيار الواجهة والقفز التكتوني -->
             <button class="option-btn" id="optBtn0"></button>
             <button class="option-btn" id="optBtn1"></button>
             <button class="option-btn" id="optBtn2"></button>
@@ -735,6 +733,15 @@
         isRunning = true;
         startBtn.disabled = true;
         shakeBtn.disabled = true;
+
+        // ---- إدراج نقطة الصفر (الزمن = 0) في الجدول والمنحنى ----
+        let startCount = Math.round(currentActivity + (Math.random() * 6 - 3));
+        if(startCount < 0) startCount = 0;
+        dataTableBody.innerHTML += `<tr><td>0</td><td>${startCount}</td></tr>`;
+        decayChart.data.labels.push(0);
+        decayChart.data.datasets[0].data.push(startCount);
+        decayChart.update();
+        // -----------------------------------------------------------
 
         intervalId = setInterval(() => {
             timeElapsed += 10;
